@@ -9,7 +9,14 @@ public class Menu {
 		
 	     Scanner input = new Scanner(System.in);
 
+	     
+   	     String name = "" ;
+   	     int snumber = 0 ;
+   	     int subject = 0 ;
+   	     double ave = 0 ;
+   	     String status = "";
 	     boolean runs = true;
+	     double [] grade = null;
 	     
 	     while (runs == true) {
 	    	
@@ -31,20 +38,22 @@ public class Menu {
 	      case "a" , "A":  
 	    	  
 		      System.out.print("Enter Student Name: "); 
-		      String name = input.nextLine();
+		      name = input.nextLine();
 		     
 		      
 		      System.out.print("Enter Student Number: "); 
-		      int snumber = input.nextInt();      
+		      snumber = input.nextInt();      
 		      input.nextLine();
 		      
 		      System.out.print("Enter # of Subjects: "); 
-		      int subject = input.nextInt();  	  
+		      subject = input.nextInt();  	  
 		      input.nextLine();
-		    	     
+		    	
+		      grade = new double[subject];
+		      
 		      for (int i = 0; i < subject; i++){
 		    	  System.out.print("Enter grade for subj" + (i+1) + ":");
-		    	  int grade = input.nextInt();
+		    	  grade [i] = input.nextDouble();
 		    	  input.nextLine();
 		    	  
 				} 
@@ -56,32 +65,42 @@ public class Menu {
 		      
 	      case "b" , "B" :
 	    	  
-				System.out.print("Enter your average: ");
-				int ave = input.nextInt();
-				input.nextLine();
-				
+	    	 
+	    	  
+	    	   double total = 0;
+	    	  
+	     for (int z = 0; z < subject; z++ ) { 
+	    	 
+	    	 total += grade[z];
+	    	 
+	     }
+	     
+	     
+	     
+	     ave = total / subject;
+	     
+	     System.out.println("Average: " + ave);
 				
 				if(ave < 75) {
-					System.out.println("Failed");
+					status = "Failed";
+					System.out.println("Status: " + status);
 				} else if (ave >= 75 && ave <= 100 ) {
-					System.out.println("Passed");
+					status = "Passed";
+					System.out.println("Status: " + status);
 				} else {
-					System.out.println("Invalid Input");
+					status = "Invalid Input";
+					System.out.println("Status: "+ status);
 				}
 	    	  
 	    	  break;
 	    	  
 	      case "c" , "C" :
 	                
-	    	  String cname = "Jannella DeGuzman" ;
-	    	  int csnumber = 206873 ;
-	    	  double cave = 99.9 ;
-	    	  String cstatus = "Passed";
 	    	  
-	    	  System.out.println("Student Name: " + cname);
-	    	  System.out.println("Student ID: " + csnumber);	    	  
-	    	  System.out.println("Average Grade: " + cave);
-	    	  System.out.println("Status: " + cstatus);
+	    	  System.out.println("Student Name: " + name);
+	    	  System.out.println("Student ID: " + snumber);	    	  
+	    	  System.out.println("Average Grade: " + ave);
+	    	  System.out.println("Status: " + status);
 	    	  
 	    	  break;
 	      	
